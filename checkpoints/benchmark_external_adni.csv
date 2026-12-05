@@ -1,0 +1,8 @@
+Metric,Stage 2 internal (argmax),Stage 1 external (argmax),Stage 2 external (argmax),Stage 2 external (calibrated)
+Macro F1,75.20%,36.33%,40.59%,42.14%
+Balanced accuracy,80.41%,38.18%,44.91%,41.43%
+Accuracy,81.90%,54.00%,49.03%,51.19%
+CN recall,84.70%,42.19%,80.47%,34.38%
+MCI recall,64.86%,70.65%,42.39%,64.49%
+AD recall,91.67%,1.69%,11.86%,25.42%
+AD precision,73.33%,25.00%,36.84%,34.09%

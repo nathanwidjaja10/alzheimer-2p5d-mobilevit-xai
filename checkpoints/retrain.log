@@ -1,0 +1,904 @@
+Input Notebook:  mobilevit_alzheimer_2,5D 2stage streamlined.ipynb
+Output Notebook: mobilevit_alzheimer_2,5D 2stage streamlined.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+Active device        : mps
+PyTorch version      : 2.13.0
+Project root         : <PROJECT_ROOT>
+Reproducibility seed : 42
+
+Internal cohort(s)   : ['OASIS'] (train/val/test)
+Covariate vector     : 8-D ('gender', 'has_gender', 'age_norm', 'has_age', 'mmse_norm', 'has_mmse', 'apoe4', 'has_apoe')
+Masking              : per group (demographics/mmse/apoe), p=0.2
+Sampler exponent     : 1.0
+Stage 1 budget       : <=50 epochs, min 12, patience 10
+Stage 2 budget       : <=50 epochs, min 30, patience 15
+Stage 2 LR schedule  : ReduceLROnPlateau(factor=0.5, patience=5) on val macro F1
+
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+Mapping spot-check:
+  dx='Cognitively normal'     cdr= 0.0 -> CN
+  dx='uncertain dementia'     cdr= 0.5 -> MCI
+  dx='AD Dementia'            cdr= 0.5 -> MCI
+  dx='AD Dementia'            cdr= 1.0 -> AD
+  dx='MCI'                    cdr= 0.5 -> MCI
+  dx='AD'                     cdr= 0.5 -> MCI
+
+=== Diagnosis / CDR disagreement (documented ceiling, not corrected) ===
+  [OASIS] 2,680 labelled sessions | MCI class n=384, of which carry a dementia diagnosis: 219 (57.0%)
+  [ADNI] 463 labelled sessions | MCI class n=276, of which carry a dementia diagnosis: 48 (17.4%)
+
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+[OASIS] Sessions with a usable volume and label: 2,680 (skipped 0 without a volume)
+[OASIS] Class distribution: {'CN': 2181, 'MCI': 384, 'AD': 115}
+[ADNI] Sessions with a usable volume and label: 463 (skipped 0 without a volume)
+[ADNI] Class distribution: {'MCI': 276, 'CN': 128, 'AD': 59}
+
+=== Combined catalogue class distribution ===
+label
+CN     2309
+MCI     660
+AD      174
+
+=== Class distribution by cohort ===
+label    AD    CN  MCI
+cohort                
+ADNI     59   128  276
+OASIS   115  2181  384
+
+=== Covariate availability (combined) ===
+  Male: 1395 | Female: 1748
+  MMSE present: 3138/3143 (99.8%)
+  APOE present: 3127/3143 (99.5%) | APOE4 carriers: 1248
+
+Ending Cell 9------------------------------------------
+Executing Cell 10--------------------------------------
+Ending Cell 10-----------------------------------------
+Executing Cell 11--------------------------------------
+Ending Cell 11-----------------------------------------
+Executing Cell 12--------------------------------------
+Slice extraction (oasis_data):   0%|          | 0/2680 [00:00<?, ?it/s]
+Extraction complete: 2680 sessions ready
+
+Slice extraction (adni_data):   0%|          | 0/463 [00:00<?, ?it/s]
+Extraction complete: 463 sessions ready
+
+Ending Cell 12-----------------------------------------
+Executing Cell 13--------------------------------------
+Ending Cell 13-----------------------------------------
+Executing Cell 14--------------------------------------
+Ending Cell 14-----------------------------------------
+Executing Cell 15--------------------------------------
+Ending Cell 15-----------------------------------------
+Executing Cell 16--------------------------------------
+Ending Cell 16-----------------------------------------
+Executing Cell 17--------------------------------------
+Sessions after longitudinal consistency filtering: 2,963
+Internal cohort(s) (enter train/val/test): ['OASIS']
+External cohort(s) (held out entirely, evaluation only): ['ADNI']
+Reusing existing manifest (sha bb9dd14c4066..., internal=['OASIS']).
+
+Train     2038 sessions /  1052 subjects | {'CN': 1653, 'MCI': 293, 'AD': 92} | {'OASIS': 2038}
+Val        230 sessions /   131 subjects | {'CN': 187, 'MCI': 32, 'AD': 11} | {'OASIS': 230}
+Test       232 sessions /   132 subjects | {'CN': 183, 'MCI': 37, 'AD': 12} | {'OASIS': 232}
+External   463 sessions /   460 subjects | {'MCI': 276, 'CN': 128, 'AD': 59} | {'ADNI': 463}
+
+All partition invariants hold: pairwise subject disjointness (including external), all three classes represented in every internal fold.
+
+Ceteris-paribus check vs baseline_metrics_pre_adni.md: internal test fold has 232 sessions {'CN': 183, 'MCI': 37, 'AD': 12} vs baseline 232 {'CN': 183, 'MCI': 37, 'AD': 12} -> MATCH.
+
+Ending Cell 17-----------------------------------------
+Executing Cell 18--------------------------------------
+Ending Cell 18-----------------------------------------
+Executing Cell 19--------------------------------------
+=== Sample covariate rows by cohort ===
+               session_id subject_id cohort label             dx_raw cdr_raw  gender  age_norm  mmse_norm  apoe4
+        OAS3####_MR_d####   OAS3####  OASIS   MCI uncertain dementia     0.5     0.0    0.3912   0.956522    0.0
+        OAS3####_MR_d####   OAS3####  OASIS    AD        AD Dementia       1     1.0    0.8180   0.608696    1.0
+        OAS3####_MR_d####   OAS3####  OASIS    CN Cognitively normal       0     1.0    0.5500   1.000000    1.0
+ADNI_###_S_####_sc_I##### ###_S_####   ADNI    CN                 CN     0.0     1.0    0.7600   0.913043    1.0
+ADNI_###_S_####_sc_I##### ###_S_####   ADNI    CN                 CN     0.0     0.0    0.5800   0.956522    0.0
+ADNI_###_S_####_sc_I##### ###_S_####   ADNI    CN                 CN     0.0     1.0    0.6400   1.000000    1.0
+
+=== Volume geometry (first 25 volumes per cohort) ===
+
+  OASIS  conform grids: {(256, 256, 256): 25}
+
+  ADNI   conform grids: {(257, 257, 257): 8, (258, 258, 258): 7, (256, 256, 256): 6, (259, 259, 259): 3, (260, 260, 260): 1}
+
+=== Cached slice intensity statistics (60 sessions per cohort) ===
+  OASIS  brain area fraction 0.2638 +/- 0.0248 | top intensity octile share 0.2611
+  ADNI   brain area fraction 0.2292 +/- 0.0358 | top intensity octile share 0.1786
+
+=== Sessions per subject ===
+cohort
+ADNI     1.01
+OASIS    1.90
+
+=== CN contribution by cohort ===
+cohort
+OASIS    2023
+ADNI      128
+
+The two cohorts differ measurably in acquisition and preprocessing (FreeSurfer vs
+FastSurfer). Under the current protocol only INTERNAL_COHORTS reaches the optimizer --
+ADNI is held out entirely as external validation (Cell 6) -- so this gap cannot become a
+cohort=>label shortcut during training. Cell 15.1 measures it directly anyway, as an
+informational domain-gap check on the representation between the internal test fold and
+the external validation fold.
+
+Ending Cell 19-----------------------------------------
+Executing Cell 20--------------------------------------
+Ending Cell 20-----------------------------------------
+Executing Cell 21--------------------------------------
+Dataset classes defined. Covariate vector: 8-D ('gender', 'has_gender', 'age_norm', 'has_age', 'mmse_norm', 'has_mmse', 'apoe4', 'has_apoe')
+  selective mask p : 0.2 per group (demographics, MMSE, APOE4 independently)
+  slices per volume: 10 (5 axial, 3 coronal, 2 sagittal)
+
+
+Masking observed over 200 augmented draws:
+  demographics masked in  32 draws (16.0%)
+  MMSE  masked in  36 draws (18.0%)
+  APOE  masked in  32 draws (16.0%)
+
+Ending Cell 21-----------------------------------------
+Executing Cell 22--------------------------------------
+Ending Cell 22-----------------------------------------
+Executing Cell 23--------------------------------------
+Stage 1 slices -> train 10,190 | val 1,150 | test 1,160 | external 2,315
+Batches per epoch (batch size 8): 1,274
+
+Class counts    : {'CN': 8265, 'MCI': 1465, 'AD': 460}
+Sampler shares  : {'CN': 0.333, 'MCI': 0.333, 'AD': 0.333} (exponent 1.0)
+Repeats/epoch   : {'CN': 0.41, 'MCI': 2.32, 'AD': 7.38}
+
+Ending Cell 23-----------------------------------------
+Executing Cell 24--------------------------------------
+Ending Cell 24-----------------------------------------
+Executing Cell 25--------------------------------------
+Ending Cell 25-----------------------------------------
+Executing Cell 26--------------------------------------
+Loading weights:   0%|          | 0/347 [00:00<?, ?it/s]
+[transformers] [1mMobileViTForImageClassification LOAD REPORT[0m from: apple/mobilevit-small
+Key               | Status   |                                                                                          
+------------------+----------+------------------------------------------------------------------------------------------
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1000, 640]) vs model:torch.Size([3, 640])
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1000]) vs model:torch.Size([3])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+
+MobileViT25DMultimodalV2 defined.
+  total parameters : 5,295,652
+  covariate input  : 8-D -> 64-D
+  fused dimension  : 704
+  slices per volume: 10
+
+Ending Cell 26-----------------------------------------
+Executing Cell 27--------------------------------------
+Ending Cell 27-----------------------------------------
+Executing Cell 28--------------------------------------
+Stage 1 checkpoint found; loading.
+
+[transformers] You passed `num_labels=3` which is incompatible to the `id2label` map of length `1000`.
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/347 [00:00<?, ?it/s]
+[transformers] [1mMobileViTForImageClassification LOAD REPORT[0m from: apple/mobilevit-small
+Key               | Status   |                                                                                          
+------------------+----------+------------------------------------------------------------------------------------------
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1000, 640]) vs model:torch.Size([3, 640])
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1000]) vs model:torch.Size([3])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+
+  epoch                : 14
+  val session macro F1 : 61.79% (EMA 0.00%)
+  val session accuracy : 84.68%
+
+Stage 1 test:   0%|          | 0/145 [00:00<?, ?it/s]
+
+================================================================================
+STAGE 1 -- INTERNAL TEST FOLD (OASIS, 232 sessions), SESSION-LEVEL AGGREGATION
+================================================================================
+              precision    recall  f1-score   support
+
+          CN     0.9000    0.9344    0.9169       183
+         MCI     0.6250    0.4054    0.4918        37
+          AD     0.6111    0.9167    0.7333        12
+
+    accuracy                         0.8491       232
+   macro avg     0.7120    0.7522    0.7140       232
+weighted avg     0.8412    0.8491    0.8396       232
+
+          Pred CN  Pred MCI  Pred AD
+True CN       171         9        3
+True MCI       18        15        4
+True AD         1         0       11
+================================================================================
+Macro F1 71.40% | Accuracy 84.91%
+
+Stage 1 external (ADNI):   0%|          | 0/290 [00:00<?, ?it/s]
+
+================================================================================
+STAGE 1 -- EXTERNAL VALIDATION (ADNI, 460 subjects, never seen during training)
+================================================================================
+              precision    recall  f1-score   support
+
+          CN     0.3830    0.4219    0.4015       128
+         MCI     0.6132    0.7065    0.6566       276
+          AD     0.2500    0.0169    0.0317        59
+
+    accuracy                         0.5400       463
+   macro avg     0.4154    0.3818    0.3633       463
+weighted avg     0.5033    0.5400    0.5064       463
+
+          Pred CN  Pred MCI  Pred AD
+True CN        54        73        1
+True MCI       79       195        2
+True AD         8        50        1
+================================================================================
+Macro F1 36.33% | Accuracy 54.00%
+
+Ending Cell 28-----------------------------------------
+Executing Cell 29--------------------------------------
+Ending Cell 29-----------------------------------------
+Executing Cell 30--------------------------------------
+Loading weights:   0%|          | 0/347 [00:00<?, ?it/s]
+[transformers] [1mMobileViTForImageClassification LOAD REPORT[0m from: apple/mobilevit-small
+Key               | Status   |                                                                                          
+------------------+----------+------------------------------------------------------------------------------------------
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1000, 640]) vs model:torch.Size([3, 640])
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1000]) vs model:torch.Size([3])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+
+Transferred 345 visual backbone tensors from Stage 1 into the 2.5D model.
+Newly initialised: slice_pos_embed, GatedAttentionFusion (V, U, w), 8-D covariate projector, classifier head.
+
+Ending Cell 30-----------------------------------------
+Executing Cell 31--------------------------------------
+Ending Cell 31-----------------------------------------
+Executing Cell 32--------------------------------------
+Stage 2 volumes -> train 2,038 | val 230 | test 232 | external 463
+Training prior (sampler shares): {'CN': 0.3333, 'MCI': 0.3333, 'AD': 0.3333}
+
+Warm start from best_model_v2_unified_attempt2_6d.pt: 364 tensors transferred; tabular_proj.0.weight remapped (64, 6) -> (64, 8), columns [1, 3] zero-initialised.
+
+  equivalence check over 2 validation batches: max |logit difference| = 2.384e-07
+  PASS: the warm-started 8-D model reproduces the archived 6-D model exactly.
+
+Training Stage 2 inline.
+[STAGE 2] 2.5D fine-tuning | epochs<=50 freeze=3 min_epochs=30 patience=15 effective_batch=16
+
+S2 ep[01/50] lr 3.00e-05 | train 0.2796/81.5% | val 0.5867/77.8% F1 65.35% | rec 81/56/91 | BEST (saved)
+
+S2 ep[02/50] lr 3.00e-05 | train 0.2725/81.8% | val 0.6078/75.2% F1 66.33% | rec 75/75/82 | BEST (saved)
+
+S2 ep[03/50] lr 3.00e-05 | train 0.2740/81.2% | val 0.5988/74.8% F1 67.34% | rec 74/81/73 | BEST (saved)
+[UNFREEZE] joint fine-tuning, lr_backbone=2.0e-06 lr_head=3.0e-05
+
+S2 ep[04/50] lr 3.00e-05 | train 0.2699/81.3% | val 0.5671/80.9% F1 69.37% | rec 86/56/73 | BEST (saved)
+
+S2 ep[05/50] lr 3.00e-05 | train 0.2713/81.8% | val 0.5832/76.1% F1 67.23% | rec 77/72/73 | warmup 5/30
+
+S2 ep[06/50] lr 3.00e-05 | train 0.2663/81.9% | val 0.5780/76.5% F1 66.94% | rec 80/59/73 | warmup 6/30
+
+S2 ep[07/50] lr 3.00e-05 | train 0.2571/82.8% | val 0.5674/79.1% F1 67.75% | rec 83/53/91 | warmup 7/30
+
+S2 ep[08/50] lr 3.00e-05 | train 0.2673/81.9% | val 0.5677/81.3% F1 69.68% | rec 86/56/73 | BEST (saved)
+
+S2 ep[09/50] lr 3.00e-05 | train 0.2623/83.1% | val 0.5973/75.7% F1 69.48% | rec 75/78/73 | warmup 9/30
+
+S2 ep[10/50] lr 3.00e-05 | train 0.2697/82.4% | val 0.5964/75.7% F1 66.62% | rec 77/69/73 | warmup 10/30
+
+S2 ep[11/50] lr 3.00e-05 | train 0.2556/82.6% | val 0.5818/76.5% F1 67.04% | rec 77/75/73 | warmup 11/30
+
+S2 ep[12/50] lr 3.00e-05 | train 0.2692/82.6% | val 0.5750/76.5% F1 66.14% | rec 77/72/82 | warmup 12/30
+
+S2 ep[13/50] lr 3.00e-05 | train 0.2623/83.4% | val 0.5637/76.5% F1 65.19% | rec 80/53/91 | warmup 13/30
+
+[LR] plateau on val macro F1 -> head lr 3.00e-05 -> 1.50e-05
+S2 ep[14/50] lr 1.50e-05 | train 0.2379/84.8% | val 0.5674/76.1% F1 66.54% | rec 78/66/73 | warmup 14/30
+
+S2 ep[15/50] lr 1.50e-05 | train 0.2554/83.6% | val 0.5593/76.5% F1 67.17% | rec 78/69/73 | warmup 15/30
+
+S2 ep[16/50] lr 1.50e-05 | train 0.2507/83.8% | val 0.5615/77.0% F1 65.75% | rec 80/62/73 | warmup 16/30
+
+S2 ep[17/50] lr 1.50e-05 | train 0.2511/83.4% | val 0.5707/77.4% F1 71.59% | rec 80/66/73 | BEST (saved)
+
+S2 ep[18/50] lr 1.50e-05 | train 0.2616/81.8% | val 0.5696/79.1% F1 72.31% | rec 82/62/73 | BEST (saved)
+
+S2 ep[19/50] lr 1.50e-05 | train 0.2528/83.7% | val 0.5576/80.4% F1 69.90% | rec 84/62/73 | warmup 19/30
+
+S2 ep[20/50] lr 1.50e-05 | train 0.2553/83.1% | val 0.5784/74.3% F1 67.68% | rec 74/78/73 | warmup 20/30
+
+S2 ep[21/50] lr 1.50e-05 | train 0.2510/84.0% | val 0.5637/77.8% F1 66.39% | rec 81/62/73 | warmup 21/30
+
+S2 ep[22/50] lr 1.50e-05 | train 0.2401/84.8% | val 0.5611/77.4% F1 68.07% | rec 79/72/73 | warmup 22/30
+
+S2 ep[23/50] lr 1.50e-05 | train 0.2429/84.1% | val 0.5628/76.1% F1 69.44% | rec 76/75/73 | warmup 23/30
+
+[LR] plateau on val macro F1 -> head lr 1.50e-05 -> 7.50e-06
+S2 ep[24/50] lr 7.50e-06 | train 0.2527/83.5% | val 0.5701/76.5% F1 65.08% | rec 80/59/73 | warmup 24/30
+
+S2 ep[25/50] lr 7.50e-06 | train 0.2452/84.7% | val 0.5566/78.3% F1 67.07% | rec 82/59/73 | warmup 25/30
+
+S2 ep[26/50] lr 7.50e-06 | train 0.2447/84.5% | val 0.5594/78.7% F1 66.87% | rec 82/62/73 | warmup 26/30
+
+S2 ep[27/50] lr 7.50e-06 | train 0.2354/85.2% | val 0.5417/80.9% F1 70.11% | rec 85/56/82 | warmup 27/30
+
+S2 ep[28/50] lr 7.50e-06 | train 0.2441/84.3% | val 0.5413/79.6% F1 70.66% | rec 82/66/73 | warmup 28/30
+
+S2 ep[29/50] lr 7.50e-06 | train 0.2411/84.7% | val 0.5350/81.3% F1 69.56% | rec 86/56/73 | warmup 29/30
+
+[LR] plateau on val macro F1 -> head lr 7.50e-06 -> 3.75e-06
+S2 ep[30/50] lr 3.75e-06 | train 0.2455/85.1% | val 0.5645/77.8% F1 70.22% | rec 79/72/73 | patience 1/15
+
+S2 ep[31/50] lr 3.75e-06 | train 0.2379/85.7% | val 0.5535/79.1% F1 69.01% | rec 82/62/73 | patience 2/15
+
+S2 ep[32/50] lr 3.75e-06 | train 0.2539/83.1% | val 0.5566/79.1% F1 70.73% | rec 81/69/73 | patience 3/15
+
+S2 ep[33/50] lr 3.75e-06 | train 0.2457/85.1% | val 0.5777/76.1% F1 68.78% | rec 78/69/73 | patience 4/15
+
+S2 ep[34/50] lr 3.75e-06 | train 0.2422/84.9% | val 0.5635/77.0% F1 67.45% | rec 79/69/73 | patience 5/15
+
+S2 ep[35/50] lr 3.75e-06 | train 0.2343/85.3% | val 0.5550/78.3% F1 67.07% | rec 82/59/73 | patience 6/15
+
+S2 ep[36/50] lr 3.75e-06 | train 0.2404/85.3% | val 0.5578/79.6% F1 72.59% | rec 83/62/73 | BEST (saved)
+
+S2 ep[37/50] lr 3.75e-06 | train 0.2471/83.5% | val 0.5683/75.7% F1 69.63% | rec 77/69/73 | patience 1/15
+
+S2 ep[38/50] lr 3.75e-06 | train 0.2487/84.3% | val 0.5573/79.6% F1 71.74% | rec 82/66/73 | patience 2/15
+
+S2 ep[39/50] lr 3.75e-06 | train 0.2415/84.4% | val 0.5591/78.7% F1 69.47% | rec 81/69/73 | patience 3/15
+
+S2 ep[40/50] lr 3.75e-06 | train 0.2377/84.8% | val 0.5639/78.3% F1 70.16% | rec 80/69/73 | patience 4/15
+
+S2 ep[41/50] lr 3.75e-06 | train 0.2358/85.9% | val 0.5659/77.0% F1 64.75% | rec 79/66/73 | patience 5/15
+
+[LR] plateau on val macro F1 -> head lr 3.75e-06 -> 1.88e-06
+S2 ep[42/50] lr 1.88e-06 | train 0.2382/84.6% | val 0.5508/79.1% F1 69.98% | rec 82/62/73 | patience 6/15
+
+S2 ep[43/50] lr 1.88e-06 | train 0.2462/84.7% | val 0.5437/81.3% F1 71.06% | rec 86/59/73 | patience 7/15
+
+S2 ep[44/50] lr 1.88e-06 | train 0.2321/86.3% | val 0.5548/78.3% F1 70.52% | rec 81/62/73 | patience 8/15
+
+S2 ep[45/50] lr 1.88e-06 | train 0.2308/85.3% | val 0.5655/76.5% F1 70.03% | rec 76/78/73 | patience 9/15
+
+S2 ep[46/50] lr 1.88e-06 | train 0.2318/85.2% | val 0.5497/80.9% F1 73.45% | rec 84/62/73 | BEST (saved)
+
+S2 ep[47/50] lr 1.88e-06 | train 0.2360/84.3% | val 0.5550/80.4% F1 68.44% | rec 85/53/82 | patience 1/15
+
+S2 ep[48/50] lr 1.88e-06 | train 0.2484/83.1% | val 0.5567/78.7% F1 65.76% | rec 83/53/82 | patience 2/15
+
+S2 ep[49/50] lr 1.88e-06 | train 0.2369/85.2% | val 0.5636/78.3% F1 69.80% | rec 81/66/73 | patience 3/15
+
+S2 ep[50/50] lr 1.88e-06 | train 0.2297/85.8% | val 0.5582/77.8% F1 71.32% | rec 79/72/73 | patience 4/15
+[STAGE 2] Complete. Best val macro F1 73.45% at epoch 46 (acc 80.87%).
+
+Ending Cell 32-----------------------------------------
+Executing Cell 33--------------------------------------
+Ending Cell 33-----------------------------------------
+Executing Cell 34--------------------------------------
+Cached volume representations: val (230, 640), test (232, 640), external (463, 640)
+
+Training prior (sampler)   : {'CN': 0.3333, 'MCI': 0.3333, 'AD': 0.3333}
+Deployment prior (train set): {'CN': 0.8111000061035156, 'MCI': 0.14380000531673431, 'AD': 0.045099999755620956}
+NOTE: the sampler prior is uniform, so logit adjustment is a mathematical no-op (it subtracts a constant from every logit). Reported for completeness; `prior_corrected` is the rule that actually shifts the decision boundary.
+
+Searching calibrated decision thresholds on the internal (OASIS) validation fold...
+
+  constraints: AD recall >= 80.0%, CN specificity >= 85.0%, AD precision >= 45.0%  ->  81 of 625 feasible
+  selected: T_AD=0.17, T_MCI=0.43 | val macro F1 64.38%
+  NOTE: this pair is fit on 230 validation sessions (11 of them AD). Selection variance at that sample size is large; the lattice below reports argmax alongside, and Cell 16 compares them directly.
+
+====================================================================================================================================
+COVARIATE MASKING LATTICE -- all 2^3 group combinations (argmax, internal test fold, n=232)
+====================================================================================================================================
+                    Scenario demo MMSE APOE4 Macro F1 Bal.Acc    Acc CN rec MCI rec AD rec AD prec
+          A  full multimodal  yes  yes   yes   74.60%  83.51% 76.29%  74.9%   75.7% 100.0%   80.0%
+   MRI + demographics + mmse  yes  yes     -   76.88%  84.97% 79.74%  79.2%   75.7% 100.0%   80.0%
+     D  demographics + APOE4  yes    -   yes   72.53%  80.91% 74.57%  72.7%   78.4%  91.7%   78.6%
+       C  demographic intake  yes    -     -   73.35%  81.45% 75.86%  74.3%   78.4%  91.7%   78.6%
+           MRI + mmse + apoe    -  yes   yes   73.45%  80.64% 76.29%  77.0%   64.9% 100.0%   80.0%
+                  MRI + mmse    -  yes     -   78.76%  85.53% 82.76%  83.6%   73.0% 100.0%   80.0%
+                  MRI + apoe    -    -   yes   72.95%  80.81% 75.00%  74.9%   67.6% 100.0%   80.0%
+              B  vision only    -    -     -   74.03%  82.37% 79.74%  79.8%   75.7%  91.7%   68.8%
+
+Best cell by macro F1:    MRI + mmse (78.76%)
+Full multimodal (A)  : 74.60%
+Caveat: with the 6-D covariate vector, masking demographics zeroes gender and age
+*without* an availability flag -- the network reads "female, 47 years old" rather than
+"unknown". Rows with demo="-" are therefore weaker evidence than rows with demo="yes".
+
+==============================================================================
+INTERNAL TEST -- SCENARIO A  full multimodal
+==============================================================================
+
+-- Standard argmax softmax
+              precision    recall  f1-score   support
+
+          CN       0.94      0.75      0.84       183
+         MCI       0.39      0.76      0.51        37
+          AD       0.80      1.00      0.89        12
+
+    accuracy                           0.76       232
+   macro avg       0.71      0.84      0.75       232
+weighted avg       0.85      0.76      0.79       232
+
+
+-- Prior-corrected to deployment prevalence (tau=1.0)
+              precision    recall  f1-score   support
+
+          CN       0.82      0.99      0.90       183
+         MCI       0.83      0.14      0.23        37
+          AD       1.00      0.33      0.50        12
+
+    accuracy                           0.82       232
+   macro avg       0.88      0.49      0.54       232
+weighted avg       0.83      0.82      0.77       232
+
+
+-- Calibrated thresholds (T_AD=0.17, T_MCI=0.43)
+              precision    recall  f1-score   support
+
+          CN       0.96      0.70      0.81       183
+         MCI       0.37      0.76      0.50        37
+          AD       0.52      1.00      0.69        12
+
+    accuracy                           0.72       232
+   macro avg       0.62      0.82      0.66       232
+weighted avg       0.84      0.72      0.75       232
+
+
+Confusion matrix (argmax, scenario A):
+          Pred CN  Pred MCI  Pred AD
+True CN       137        44        2
+True MCI        8        28        1
+True AD         0         0       12
+
+==============================================================================
+INTERNAL TEST -- SCENARIO B  vision only
+==============================================================================
+
+-- Standard argmax softmax
+              precision    recall  f1-score   support
+
+          CN       0.94      0.80      0.86       183
+         MCI       0.46      0.76      0.57        37
+          AD       0.69      0.92      0.79        12
+
+    accuracy                           0.80       232
+   macro avg       0.70      0.82      0.74       232
+weighted avg       0.85      0.80      0.81       232
+
+
+-- Prior-corrected to deployment prevalence (tau=1.0)
+              precision    recall  f1-score   support
+
+          CN       0.83      0.99      0.90       183
+         MCI       0.86      0.16      0.27        37
+          AD       1.00      0.42      0.59        12
+
+    accuracy                           0.83       232
+   macro avg       0.89      0.52      0.59       232
+weighted avg       0.84      0.83      0.79       232
+
+
+-- Calibrated thresholds (T_AD=0.17, T_MCI=0.43)
+              precision    recall  f1-score   support
+
+          CN       0.95      0.70      0.81       183
+         MCI       0.36      0.62      0.46        37
+          AD       0.38      1.00      0.55        12
+
+    accuracy                           0.71       232
+   macro avg       0.56      0.78      0.60       232
+weighted avg       0.82      0.71      0.74       232
+
+
+Confusion matrix (argmax, scenario B):
+          Pred CN  Pred MCI  Pred AD
+True CN       146        33        4
+True MCI        8        28        1
+True AD         1         0       11
+
+==============================================================================
+INTERNAL TEST -- SCENARIO C  demographic intake
+==============================================================================
+
+-- Standard argmax softmax
+              precision    recall  f1-score   support
+
+          CN       0.94      0.74      0.83       183
+         MCI       0.39      0.78      0.52        37
+          AD       0.79      0.92      0.85        12
+
+    accuracy                           0.76       232
+   macro avg       0.71      0.81      0.73       232
+weighted avg       0.85      0.76      0.78       232
+
+
+-- Prior-corrected to deployment prevalence (tau=1.0)
+              precision    recall  f1-score   support
+
+          CN       0.83      0.99      0.91       183
+         MCI       0.88      0.19      0.31        37
+          AD       1.00      0.42      0.59        12
+
+    accuracy                           0.84       232
+   macro avg       0.90      0.53      0.60       232
+weighted avg       0.85      0.84      0.79       232
+
+
+-- Calibrated thresholds (T_AD=0.17, T_MCI=0.43)
+              precision    recall  f1-score   support
+
+          CN       0.96      0.64      0.77       183
+         MCI       0.35      0.76      0.48        37
+          AD       0.41      1.00      0.59        12
+
+    accuracy                           0.68       232
+   macro avg       0.57      0.80      0.61       232
+weighted avg       0.83      0.68      0.71       232
+
+
+Confusion matrix (argmax, scenario C):
+          Pred CN  Pred MCI  Pred AD
+True CN       136        45        2
+True MCI        7        29        1
+True AD         1         0       11
+
+==============================================================================
+INTERNAL TEST -- SCENARIO D  demographics + APOE4
+==============================================================================
+
+-- Standard argmax softmax
+              precision    recall  f1-score   support
+
+          CN       0.94      0.73      0.82       183
+         MCI       0.38      0.78      0.51        37
+          AD       0.79      0.92      0.85        12
+
+    accuracy                           0.75       232
+   macro avg       0.70      0.81      0.73       232
+weighted avg       0.84      0.75      0.77       232
+
+
+-- Prior-corrected to deployment prevalence (tau=1.0)
+              precision    recall  f1-score   support
+
+          CN       0.82      0.99      0.90       183
+         MCI       0.83      0.14      0.23        37
+          AD       1.00      0.33      0.50        12
+
+    accuracy                           0.82       232
+   macro avg       0.88      0.49      0.54       232
+weighted avg       0.83      0.82      0.77       232
+
+
+-- Calibrated thresholds (T_AD=0.17, T_MCI=0.43)
+              precision    recall  f1-score   support
+
+          CN       0.95      0.67      0.79       183
+         MCI       0.34      0.70      0.46        37
+          AD       0.48      1.00      0.65        12
+
+    accuracy                           0.69       232
+   macro avg       0.59      0.79      0.63       232
+weighted avg       0.82      0.69      0.73       232
+
+
+Confusion matrix (argmax, scenario D):
+          Pred CN  Pred MCI  Pred AD
+True CN       133        48        2
+True MCI        7        29        1
+True AD         1         0       11
+
+==============================================================================
+EXTERNAL VALIDATION (ADNI, 463 volumes, 460 subjects) -- SCENARIO A, argmax
+==============================================================================
+              precision    recall  f1-score   support
+
+          CN       0.46      0.71      0.56       128
+         MCI       0.67      0.60      0.63       276
+          AD       0.37      0.12      0.18        59
+
+    accuracy                           0.57       463
+   macro avg       0.50      0.48      0.46       463
+weighted avg       0.58      0.57      0.56       463
+
+          Pred CN  Pred MCI  Pred AD
+True CN        91        35        2
+True MCI      100       166       10
+True AD         6        46        7
+
+Ending Cell 34-----------------------------------------
+Executing Cell 35--------------------------------------
+Ending Cell 35-----------------------------------------
+Executing Cell 36--------------------------------------
+================================================================================================
+14.1  PERMUTATION FEATURE IMPORTANCE (internal test fold)
+================================================================================================
+Masking answers "does the model still work without X?"; permutation answers "does the
+model actually use X?". A covariate is shuffled across sessions, which destroys its
+association with the label while leaving its marginal distribution intact, so a drop
+cannot be explained by pushing the input off-distribution.
+
+Baseline (all covariates present, argmax): macro F1 74.60% | balanced acc 83.51% | MCI F1 51.38% | AD F1 88.89%
+
+
+Drop in each metric when the covariate is shuffled (20 repeats, mean ± sd, percentage points):
+    Covariate     dMacroF1      dBalAcc      dMCI_F1       dAD_F1
+APOE4 (+flag) +1.90 ± 0.42 +3.39 ± 0.48 +0.98 ± 0.88 +4.27 ± 0.00
+       Gender +0.97 ± 0.55 +1.87 ± 0.79 +2.71 ± 1.26 +0.00 ± 0.00
+          Age +0.00 ± 0.00 +0.00 ± 0.00 +0.00 ± 0.00 +0.00 ± 0.00
+ MMSE (+flag) +0.00 ± 0.00 +0.00 ± 0.00 +0.00 ± 0.00 +0.00 ± 0.00
+
+Positive = the model relies on that covariate (shuffling hurts).
+Negative = shuffling *helps*: the covariate is actively misleading this model.
+  (no covariate is more than 2 sd below zero on macro F1; see the per-class columns,
+   where a covariate can be clearly harmful for one class while neutral overall.)
+
+================================================================================================
+14.2  INTEGRATED GRADIENTS ON THE COVARIATE BRANCH
+================================================================================================
+Per-session attribution (Sundararajan et al., 2017) along the straight path from the
+all-masked vector to the observed one, so the reference point is exactly the "no
+covariates available" state the network is trained to handle. Signed: positive means
+the covariate pushed the logit for that class up.
+
+
+Mean signed attribution to the true-class logit, by diagnosis:
+            gender  has_gender  age_norm  has_age  mmse_norm  has_mmse   apoe4  has_apoe
+true_label                                                                              
+CN         -0.0730      0.0044    0.0232   0.0044     0.7113   -0.5991 -0.2245    0.2585
+MCI         0.0665     -0.0060    0.0608  -0.0060    -0.0739    0.0561  0.0973   -0.0873
+AD         -0.0005      0.0029   -0.1249   0.0029    -0.6314    0.6191  0.1645   -0.1662
+
+Mean |attribution| across all sessions (magnitude of influence, any direction):
+mmse_norm     0.6116
+has_mmse      0.5180
+has_apoe      0.2265
+apoe4         0.2011
+gender        0.0699
+age_norm      0.0434
+has_gender    0.0046
+has_age       0.0046
+
+================================================================================================
+14.3  PAIRED COVARIATE CONTRASTS (present vs masked, all other groups held fixed)
+================================================================================================
+
+       Group                            Context  with  without  gain_if_removed  dMCI_F1_if_removed
+demographics         mmse=present, apoe=present 74.60    73.45            -1.15               -3.85
+demographics          mmse=present, apoe=masked 76.88    78.76             1.88                3.25
+demographics          mmse=masked, apoe=present 72.53    72.95             0.42               -3.71
+demographics           mmse=masked, apoe=masked 73.35    74.03             0.69                4.89
+        mmse demographics=present, apoe=present 74.60    72.53            -2.07               -0.50
+        mmse  demographics=present, apoe=masked 76.88    73.35            -3.53               -3.19
+        mmse  demographics=masked, apoe=present 73.45    72.95            -0.50               -0.35
+        mmse   demographics=masked, apoe=masked 78.76    74.03            -4.73               -1.55
+        apoe demographics=present, mmse=present 74.60    76.88             2.28                4.07
+        apoe  demographics=present, mmse=masked 72.53    73.35             0.82                1.38
+        apoe  demographics=masked, mmse=present 73.45    78.76             5.31               11.17
+        apoe   demographics=masked, mmse=masked 72.95    74.03             1.09                9.97
+
+Verdict per covariate group (positive gain = the model is better WITHOUT it):
+  demographics  mean gain if removed +0.46pp over 4 contexts (positive in 3/4) | mean MCI F1 gain +0.15pp -> no consistent effect
+  mmse          mean gain if removed -2.71pp over 4 contexts (positive in 0/4) | mean MCI F1 gain -1.40pp -> helpful on balance
+  apoe          mean gain if removed +2.38pp over 4 contexts (positive in 4/4) | mean MCI F1 gain +6.65pp -> HARMFUL in every context
+
+================================================================================================
+14.4  THE SAME CONTRAST ON THE ARCHIVED, UNDER-TRAINED ATTEMPT-2 CHECKPOINT
+================================================================================================
+
+Mean macro F1 gain if the group is removed (pp), by model:
+       Group  Attempt-2 (26 ep, interrupted)  Current model  change
+demographics                            1.11           0.46   -0.65
+        mmse                           -1.05          -2.71   -1.66
+        apoe                            3.35           2.38   -0.97
+
+A group that is positive in both columns is harmful independently of convergence.
+A group positive only for Attempt-2 was an artefact of the truncated run.
+
+Permutation and integrated gradients answer different questions and can disagree:
+permutation measures how much a covariate contributes to the decisions the model gets
+right, integrated gradients measures how strongly it moves the logit at all. A
+covariate with large attribution but a negative permutation score is one the model
+leans on and is misled by.
+
+Ending Cell 36-----------------------------------------
+Executing Cell 37--------------------------------------
+Ending Cell 37-----------------------------------------
+Executing Cell 38--------------------------------------
+==========================================================================================
+15.1  DOMAIN-GAP PROBE: INTERNAL (OASIS) TEST vs EXTERNAL (ADNI) VALIDATION REPRESENTATION
+==========================================================================================
+
+MCI/AD sessions: internal (OASIS) test 49, external (ADNI) 335
+5-fold cross-validated AUC for recovering acquisition site from the representation: 1.0000
+  0.5 = no site fingerprint; 1.0 = the representation fully separates the two acquisition sites.
+  ADNI never enters the optimizer, sampler, or threshold search under the current protocol, so
+  this is an informational domain-gap measurement (FreeSurfer vs FastSurfer, quantified in the
+  consistency check above) and not evidence of a cohort=>label shortcut learned during training.
+
+==========================================================================================
+15.2  LABEL-NOISE CROSS-TAB (MCI-labelled sessions predicted AD)
+==========================================================================================
+
+Stage 1 (internal test, argmax)
+  MCI sessions predicted AD : 4 of 37
+  of those, dementia dx     : 1 (25.0%) vs base rate 54.1% in the MCI class
+  AD precision              : 61.1%  ->  66.7% label-noise ceiling
+
+Stage 2 (internal test, argmax)
+  MCI sessions predicted AD : 1 of 37
+  of those, dementia dx     : 1 (100.0%) vs base rate 54.1% in the MCI class
+  AD precision              : 80.0%  ->  86.7% label-noise ceiling
+
+==========================================================================================
+15.3  INTERNAL (OASIS TEST) VS EXTERNAL (ADNI VALIDATION) HEADLINE COMPARISON
+==========================================================================================
+
+Internal OASIS test        n= 232  macro F1 74.60%  acc 76.29%
+   CN   recall  74.86%  precision  94.48%  (n=183)
+   MCI  recall  75.68%  precision  38.89%  (n=37)
+   AD   recall 100.00%  precision  80.00%  (n=12)
+
+External ADNI validation   n= 463  macro F1 45.81%  acc 57.02%
+   CN   recall  71.09%  precision  46.19%  (n=128)
+   MCI  recall  60.14%  precision  67.21%  (n=276)
+   AD   recall  11.86%  precision  36.84%  (n=59)
+
+==========================================================================================
+15.4  BOOTSTRAP 95% CONFIDENCE INTERVALS, INTERNAL TEST (2000 resamples)
+==========================================================================================
+
+Stage 1 (argmax)  (n=232)
+
+   macro F1        71.40%   95% CI [ 61.77,  79.50]   width  17.7pp
+
+   AD precision    61.11%   95% CI [ 36.35,  84.62]   width  48.3pp
+
+   AD recall       91.67%   95% CI [ 71.43, 100.00]   width  28.6pp
+
+   MCI recall      40.54%   95% CI [ 25.00,  56.52]   width  31.5pp
+
+   CN recall       93.44%   95% CI [ 89.59,  96.59]   width   7.0pp
+
+Stage 2 (argmax)  (n=232)
+
+   macro F1        74.60%   95% CI [ 67.48,  80.73]   width  13.3pp
+
+   AD precision    80.00%   95% CI [ 58.30, 100.00]   width  41.7pp
+
+   AD recall      100.00%   95% CI [100.00, 100.00]   width   0.0pp
+
+   MCI recall      75.68%   95% CI [ 61.11,  88.89]   width  27.8pp
+
+   CN recall       74.86%   95% CI [ 68.48,  81.08]   width  12.6pp
+
+Stage 2 (logit-adjusted)  (n=232)
+
+   macro F1        74.60%   95% CI [ 67.05,  81.17]   width  14.1pp
+
+   AD precision    80.00%   95% CI [ 58.33, 100.00]   width  41.7pp
+
+   AD recall      100.00%   95% CI [100.00, 100.00]   width   0.0pp
+
+   MCI recall      75.68%   95% CI [ 62.16,  88.89]   width  26.7pp
+
+   CN recall       74.86%   95% CI [ 68.65,  80.65]   width  12.0pp
+
+Audit results written to <PROJECT_ROOT>/checkpoints/diagnostic_audit.json
+
+Ending Cell 38-----------------------------------------
+Executing Cell 39--------------------------------------
+Ending Cell 39-----------------------------------------
+Executing Cell 40--------------------------------------
+======================================================================================================================
+BENCHMARK -- INTERNAL TEST FOLD (232 sessions, ['OASIS'] only)
+======================================================================================================================
+              Metric Baseline (pre-ADNI, OASIS-only) Stage 1 (argmax) Stage 2 (argmax) Stage 2 (prior-corr) Stage 2 (calibrated)
+     Macro F1 (test)                          71.40%           71.40%           74.60%               54.38%               66.44%
+   Balanced accuracy                          75.22%           75.22%           83.51%               48.77%               81.87%
+     Accuracy (test)                          84.91%           84.91%           76.29%               82.33%               72.41%
+           CN recall                          93.44%           93.44%           74.86%               99.45%               69.95%
+          MCI recall                          40.54%           40.54%           75.68%               13.51%               75.68%
+           AD recall                          91.67%           91.67%          100.00%               33.33%              100.00%
+        AD precision                          61.11%           61.11%           80.00%              100.00%               52.17%
+       MCI precision                              --           62.50%           38.89%               83.33%               37.33%
+CN specificity (OvR)                              --           61.22%           83.67%               18.37%               87.76%
+
+Stage 2 minus Stage 1, scenario A  (argmax): macro F1 +3.20 pp | balanced acc +8.30 pp
+Stage 2 minus Stage 1, best scenario        : macro F1 +7.36 pp (MRI + mmse)
+Global accuracy is not the right lens here: this fold is ~79% CN, so accuracy tracks CN
+recall and rewards staying on the majority class. Balanced accuracy is the comparable one.
+Stage 2 minus pre-ADNI baseline macro F1:                +3.20 pp (ceteris paribus -- identical 232-session OASIS-3 fold)
+
+======================================================================================================================
+EXTERNAL VALIDATION -- ADNI (463 sessions, never trained or calibrated on)
+======================================================================================================================
+      Metric Internal (OASIS test) External (ADNI, argmax) External (ADNI, calibrated)
+    Macro F1                74.60%                  45.81%                      51.11%
+    Accuracy                76.29%                  57.02%                      54.86%
+   CN recall                74.86%                  71.09%                      63.28%
+  MCI recall                75.68%                  60.14%                      53.26%
+   AD recall               100.00%                  11.86%                      44.07%
+AD precision                80.00%                  36.84%                      36.62%
+
+======================================================================================================================
+COVARIATE-AVAILABILITY SCENARIOS (argmax, internal test fold)
+======================================================================================================================
+                  Scenario Macro F1 Accuracy CN rec MCI rec AD rec AD prec
+     A: A  full multimodal   74.60%   76.29%  74.9%   75.7% 100.0%   80.0%
+         B: B  vision only   74.03%   79.74%  79.8%   75.7%  91.7%   68.8%
+  C: C  demographic intake   73.35%   75.86%  74.3%   78.4%  91.7%   78.6%
+D: D  demographics + APOE4   72.53%   74.57%  72.7%   78.4%  91.7%   78.6%
+
+Ending Cell 40-----------------------------------------
+Executing Cell 41--------------------------------------
+Ending Cell 41-----------------------------------------
+Executing Cell 42--------------------------------------
+Architecture      : MobileViT25DMultimodalV2
+Total parameters  : 5,295,652
+Covariate width   : 8-D -> 64-D
+Fused dimension   : 704
+Checkpoint size   : 61.02 MB
+
+Inference latency : 55.33 ms per patient volume (batch size 1, mps) -> 18.1 volumes/s
+
+Ending Cell 42-----------------------------------------
+Executing Cell 43--------------------------------------
+Ending Cell 43-----------------------------------------
+Executing Cell 44--------------------------------------
+==========================================================================================
+CONVERGENCE DIAGNOSTICS
+==========================================================================================
+Stage 1: no history recorded.
+
+Stage 2: 50 epochs recorded, best at epoch 46 (min 30, patience 15)
+  [PASS] best epoch is not the final epoch -- early stopping engaged 4 epochs after the peak
+  [PASS] validation loss has flattened (tail |delta| 0.00482 vs overall 0.00981)
+  val loss 0.5867 -> 0.5582 | val_macro_f1 65.35 -> 71.32 (peak 73.45)
+
+Ending Cell 44-----------------------------------------
+Executing Cell 45--------------------------------------
+Ending Cell 45-----------------------------------------
+Executing Cell 46--------------------------------------
+Ending Cell 46-----------------------------------------
+Executing Cell 47--------------------------------------
+Ending Cell 47-----------------------------------------
+Executing Cell 48--------------------------------------
+Ending Cell 48-----------------------------------------
+Executing Cell 49--------------------------------------
+Deployment artifact : <PROJECT_ROOT>/checkpoints/final_model_v2_unified.pt
+Metadata manifest   : <PROJECT_ROOT>/checkpoints/training_metadata_v2_unified.json
+
+=== Two-Stage Model Summary ===
+  Architecture  : MobileViT25DMultimodalV2 (5,295,652 params)
+  Internal test : 232 sessions (['OASIS']), macro F1 74.60% (argmax)
+  External val. : 463 sessions (ADNI), macro F1 45.81% (argmax)
+  Decision rules: argmax (primary), logit adjustment, calibrated thresholds
+
+Ending Cell 49-----------------------------------------

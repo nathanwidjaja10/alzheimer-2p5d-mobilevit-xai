@@ -1,0 +1,378 @@
+{
+  "cohort_probe_auc": 1.0,
+  "label_noise": {
+    "Stage 1 (internal test, argmax)": {
+      "n_fp_ad": 4,
+      "n_fp_demented": 1,
+      "ad_precision": 0.6111111111111112,
+      "ad_precision_ceiling": 0.6666666666666666
+    },
+    "Stage 2 vision-only (internal test, argmax)": {
+      "n_fp_ad": 1,
+      "n_fp_demented": 1,
+      "ad_precision": 0.7333333333333333,
+      "ad_precision_ceiling": 0.8
+    }
+  },
+  "per_cohort": {
+    "OASIS_internal_test": {
+      "macro_f1": 75.20484109631397,
+      "accuracy": 81.89655172413794,
+      "balanced_accuracy": 80.41032836114803,
+      "cn_recall": 84.69945355191257,
+      "mci_recall": 64.86486486486487,
+      "ad_recall": 91.66666666666666,
+      "cn_precision": 92.26190476190477,
+      "mci_precision": 48.97959183673469,
+      "ad_precision": 73.33333333333333,
+      "cn_specificity": 73.46938775510205
+    },
+    "OASIS_internal_test_full_multimodal": {
+      "macro_f1": 72.85621306732139,
+      "accuracy": 78.44827586206897,
+      "balanced_accuracy": 77.51563038448283,
+      "cn_recall": 81.4207650273224,
+      "mci_recall": 59.45945945945946,
+      "ad_recall": 91.66666666666666,
+      "cn_precision": 91.41104294478528,
+      "mci_precision": 40.0,
+      "ad_precision": 78.57142857142857,
+      "cn_specificity": 71.42857142857143
+    },
+    "ADNI_external": {
+      "macro_f1": 40.59161070945771,
+      "accuracy": 49.0280777537797,
+      "balanced_accuracy": 44.90815370916237,
+      "cn_recall": 80.46875,
+      "mci_recall": 42.391304347826086,
+      "ad_recall": 11.864406779661017,
+      "cn_precision": 38.721804511278194,
+      "mci_precision": 65.73033707865169,
+      "ad_precision": 36.84210526315789,
+      "cn_specificity": 51.34328358208955
+    },
+    "ADNI_external_full_multimodal": {
+      "macro_f1": 44.67609631173768,
+      "accuracy": 55.72354211663067,
+      "balanced_accuracy": 48.068272537460075,
+      "cn_recall": 79.6875,
+      "mci_recall": 54.347826086956516,
+      "ad_recall": 10.16949152542373,
+      "cn_precision": 43.776824034334766,
+      "mci_precision": 69.12442396313364,
+      "ad_precision": 46.15384615384615,
+      "cn_specificity": 60.895522388059696
+    }
+  },
+  "bootstrap": {
+    "Stage 1 (argmax)": {
+      "macro F1": {
+        "point": 71.40088974836041,
+        "lo": 61.77068653153145,
+        "hi": 79.50358711214326
+      },
+      "balanced accuracy": {
+        "point": 75.21661005267562,
+        "lo": 66.98073832879487,
+        "hi": 82.31483610772285
+      },
+      "accuracy": {
+        "point": 84.91379310344827,
+        "lo": 79.74137931034483,
+        "hi": 89.22413793103449
+      },
+      "CN recall": {
+        "point": 93.44262295081968,
+        "lo": 89.72972972972974,
+        "hi": 96.82539682539682
+      },
+      "MCI recall": {
+        "point": 40.54054054054054,
+        "lo": 25.639534883720927,
+        "hi": 57.14285714285714
+      },
+      "AD recall": {
+        "point": 91.66666666666666,
+        "lo": 75.0,
+        "hi": 100.0
+      },
+      "MCI precision": {
+        "point": 62.5,
+        "lo": 42.857142857142854,
+        "hi": 82.14285714285714
+      },
+      "AD precision": {
+        "point": 61.111111111111114,
+        "lo": 37.5,
+        "hi": 83.33333333333334
+      },
+      "CN specificity": {
+        "point": 61.224489795918366,
+        "lo": 47.82091097308489,
+        "hi": 74.41984166254329
+      }
+    },
+    "Stage 2 vision-only (argmax) [PRIMARY]": {
+      "macro F1": {
+        "point": 75.20484109631397,
+        "lo": 66.51187612363148,
+        "hi": 82.16016446036558
+      },
+      "balanced accuracy": {
+        "point": 80.41032836114803,
+        "lo": 72.6726927820678,
+        "hi": 87.4545442480225
+      },
+      "accuracy": {
+        "point": 81.89655172413794,
+        "lo": 76.72413793103449,
+        "hi": 86.63793103448276
+      },
+      "CN recall": {
+        "point": 84.69945355191257,
+        "lo": 79.32775169380722,
+        "hi": 89.56043956043956
+      },
+      "MCI recall": {
+        "point": 64.86486486486487,
+        "lo": 48.57142857142857,
+        "hi": 80.0
+      },
+      "AD recall": {
+        "point": 91.66666666666666,
+        "lo": 71.42857142857143,
+        "hi": 100.0
+      },
+      "MCI precision": {
+        "point": 48.97959183673469,
+        "lo": 35.38235294117647,
+        "hi": 62.96296296296296
+      },
+      "AD precision": {
+        "point": 73.33333333333333,
+        "lo": 50.0,
+        "hi": 94.11764705882352
+      },
+      "CN specificity": {
+        "point": 73.46938775510205,
+        "lo": 60.706845238095234,
+        "hi": 85.71428571428571
+      }
+    },
+    "Stage 2 full-multimodal (argmax)": {
+      "macro F1": {
+        "point": 72.85621306732139,
+        "lo": 64.24913187184876,
+        "hi": 80.2165675842295
+      },
+      "balanced accuracy": {
+        "point": 77.51563038448283,
+        "lo": 69.05106232407711,
+        "hi": 84.83159455442063
+      },
+      "accuracy": {
+        "point": 78.44827586206897,
+        "lo": 73.27586206896551,
+        "hi": 83.62068965517241
+      },
+      "CN recall": {
+        "point": 81.4207650273224,
+        "lo": 76.16149870801034,
+        "hi": 87.04788567608222
+      },
+      "MCI recall": {
+        "point": 59.45945945945946,
+        "lo": 43.75,
+        "hi": 75.0
+      },
+      "AD recall": {
+        "point": 91.66666666666666,
+        "lo": 71.42857142857143,
+        "hi": 100.0
+      },
+      "MCI precision": {
+        "point": 40.0,
+        "lo": 26.923076923076923,
+        "hi": 53.19234728894989
+      },
+      "AD precision": {
+        "point": 78.57142857142857,
+        "lo": 52.867647058823536,
+        "hi": 100.0
+      },
+      "CN specificity": {
+        "point": 71.42857142857143,
+        "lo": 58.06290322580646,
+        "hi": 84.44444444444444
+      }
+    },
+    "Stage 2 vision-only (logit-adjusted)": {
+      "macro F1": {
+        "point": 75.20484109631397,
+        "lo": 67.09392930338505,
+        "hi": 81.92955199717049
+      },
+      "balanced accuracy": {
+        "point": 80.41032836114803,
+        "lo": 71.75886237242946,
+        "hi": 87.51455216108145
+      },
+      "accuracy": {
+        "point": 81.89655172413794,
+        "lo": 77.15517241379311,
+        "hi": 86.63793103448276
+      },
+      "CN recall": {
+        "point": 84.69945355191257,
+        "lo": 79.32775169380722,
+        "hi": 89.77272727272727
+      },
+      "MCI recall": {
+        "point": 64.86486486486487,
+        "lo": 48.57142857142857,
+        "hi": 80.0
+      },
+      "AD recall": {
+        "point": 91.66666666666666,
+        "lo": 70.0,
+        "hi": 100.0
+      },
+      "MCI precision": {
+        "point": 48.97959183673469,
+        "lo": 34.61538461538461,
+        "hi": 63.63636363636363
+      },
+      "AD precision": {
+        "point": 73.33333333333333,
+        "lo": 50.0,
+        "hi": 94.44444444444444
+      },
+      "CN specificity": {
+        "point": 73.46938775510205,
+        "lo": 61.111111111111114,
+        "hi": 85.71428571428571
+      }
+    }
+  },
+  "bootstrap_external": {
+    "Stage 2 vision-only (argmax)": {
+      "macro F1": {
+        "point": 40.59161070945771,
+        "lo": 35.60352364515234,
+        "hi": 45.87115530546986
+      },
+      "balanced accuracy": {
+        "point": 44.90815370916237,
+        "lo": 40.89609733731948,
+        "hi": 49.176579859792156
+      },
+      "accuracy": {
+        "point": 49.0280777537797,
+        "lo": 44.487041036717066,
+        "hi": 53.56371490280778
+      },
+      "CN recall": {
+        "point": 80.46875,
+        "lo": 73.57142857142858,
+        "hi": 86.86267821815949
+      },
+      "MCI recall": {
+        "point": 42.391304347826086,
+        "lo": 36.742045454545455,
+        "hi": 48.1484885620915
+      },
+      "AD recall": {
+        "point": 11.864406779661017,
+        "lo": 4.0,
+        "hi": 20.456002331002324
+      },
+      "MCI precision": {
+        "point": 65.73033707865169,
+        "lo": 58.42696629213483,
+        "hi": 72.39583333333334
+      },
+      "AD precision": {
+        "point": 36.84210526315789,
+        "lo": 15.375000000000002,
+        "hi": 58.34558823529405
+      },
+      "CN specificity": {
+        "point": 51.34328358208955,
+        "lo": 45.79460714746484,
+        "hi": 56.676557863501486
+      }
+    }
+  },
+  "stage_comparison": {
+    "image-only (scenario B)": {
+      "mcnemar_p": 0.29626987148428335,
+      "mcnemar_p_exact": 0.296206368599087,
+      "macro_f1_diff": 3.8039513479535603,
+      "diff_ci_lo": -2.9956300224874095,
+      "diff_ci_hi": 10.723933266513491,
+      "s1_right_s2_wrong": 20,
+      "s2_right_s1_wrong": 13
+    },
+    "full covariates (scenario A)": {
+      "mcnemar_p": 0.02497467929305425,
+      "mcnemar_p_exact": 0.023702702470473014,
+      "macro_f1_diff": 1.455323318960977,
+      "diff_ci_lo": -5.649914937742729,
+      "diff_ci_hi": 8.967766808412648,
+      "s1_right_s2_wrong": 27,
+      "s2_right_s1_wrong": 12
+    }
+  },
+  "external_breakdown": {
+    "ad_recall_3class": 11.864406779661017,
+    "ad_recall_2class_cn_vs_ad": 22.033898305084744,
+    "cn_ad_accuracy_3class": 58.82352941176471
+  },
+  "no_retrain_checks": {
+    "subject_level_macro_f1": 78.12210543272523,
+    "imageonly_vs_zerocov_agreement_pct": 95.25862121582031
+  },
+  "leave_one_plane_out": {
+    "intact_macro_f1": 75.20484109631397,
+    "per_plane": {
+      "Coronal": {
+        "macro_f1": 7.674122567739588,
+        "delta_pp": -67.53071852857438,
+        "delta_per_slice_pp": -13.506143705714877
+      },
+      "Axial": {
+        "macro_f1": 61.86983195518806,
+        "delta_pp": -13.335009141125909,
+        "delta_per_slice_pp": -4.445003047041969
+      },
+      "Sagittal": {
+        "macro_f1": 65.07217807517395,
+        "delta_pp": -10.132663021140019,
+        "delta_per_slice_pp": -5.066331510570009
+      }
+    }
+  },
+  "calibration": {
+    "temperature_used": 0.4919613301753998,
+    "temperature_lbfgs": 0.4919613301753998,
+    "temperature_grid": 0.5,
+    "ece_internal_raw": 13.426062066493364,
+    "ece_internal_temp": 4.532216181015143,
+    "ece_internal_isotonic": 2.7547153034086875,
+    "conformal_alpha": 0.1,
+    "conformal_qhat": 0.6344136595726013,
+    "conformal_coverage_internal": 90.08620689655173,
+    "conformal_setsize_internal": 1.1810344827586208,
+    "ece_external_raw": 10.33208090852198,
+    "ece_external_temp": 20.409745061629277,
+    "ece_external_isotonic": 42.01510370936302,
+    "conformal_coverage_external": 62.634989200863934,
+    "conformal_setsize_external": 1.3542116630669547
+  },
+  "ood_check": {
+    "threshold_sq_maha_p95": 997.455496250703,
+    "frac_internal_flagged": 0.3879310344827586,
+    "frac_external_flagged": 0.8012958963282938,
+    "auc_internal_vs_external": 0.7680885529157667
+  }
+}

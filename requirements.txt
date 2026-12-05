@@ -1,0 +1,35 @@
+# ==============================================================================
+# Dependencies for the code accompanying the manuscript
+# (MobileViT 2.5D two-stage model, XAI benchmark, CPU latency check).
+# Only packages imported by the four notebooks and the two scripts in tools/ are
+# listed; exact versions used for the reported results are in requirements-lock.txt.
+# ==============================================================================
+
+# --- Deep learning ---
+torch>=2.1.0
+torchvision>=0.16.0
+transformers>=4.38.0
+
+# --- Medical imaging ---
+nibabel>=5.2.0
+
+# --- Explainable AI (GradCAM, HiResCAM) ---
+grad-cam>=1.4.8
+
+# --- Numerical computing and statistics ---
+numpy>=1.26.0
+scipy>=1.12.0
+pandas>=2.2.0
+scikit-learn>=1.4.0
+statsmodels>=0.14.0
+
+# --- Visualization ---
+matplotlib>=3.8.0
+seaborn>=0.13.0
+Pillow>=10.2.0
+
+# --- Notebook runtime ---
+jupyter>=1.0.0
+ipykernel>=6.29.0
+ipywidgets>=8.1.0
+tqdm>=4.66.0

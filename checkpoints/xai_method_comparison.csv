@@ -1,0 +1,4 @@
+,AD VolEBPG %,AD uniform %,EBPG/uniform,CorHippo %,SagVent %,AD dist mm,AD hit<=10mm %,hit10 95%CI,AD>CN p,CN<MCI<AD,LeRF-MoRF lo,ins-rnd lo,stability,class-sens |r|,sanity |r|,random EBPG %,staged |r| s5,ms/scan,fold min,G1 sanity,G2 faithful,G3 stable,verdict
+GradCAM@7,4.386,4.526,0.969,4.413,1.45,30.477,8.333,"[1,35]",0.065,False,0.11,0.018,0.569,0.453,,0.0,0.22,74.595,0.288,pass,pass,pass,recommended
+HiResCAM@14,6.686,4.526,1.477,6.858,5.424,10.936,50.0,"[25,75]",0.0,True,0.167,0.024,0.501,0.339,,0.0,0.085,83.943,0.325,pass,pass,pass,recommended
+IG@input,10.611,4.526,2.344,11.077,9.341,4.766,83.333,"[55,95]",0.001,True,0.145,0.013,0.598,0.144,,0.0,0.133,3037.815,11.746,pass,pass,pass,recommended

@@ -1,0 +1,10 @@
+Metric,Stage 1 (argmax),Stage 2 (argmax),Stage 2 (prior-corr),Stage 2 (calibrated)
+Macro F1,71.40%,75.20%,59.11%,68.28%
+Balanced accuracy,75.22%,80.41%,52.63%,81.50%
+Accuracy,84.91%,81.90%,83.62%,69.83%
+CN recall,93.44%,84.70%,100.00%,66.12%
+MCI recall,40.54%,64.86%,16.22%,78.38%
+AD recall,91.67%,91.67%,41.67%,100.00%
+AD precision,61.11%,73.33%,100.00%,66.67%
+MCI precision,62.50%,48.98%,100.00%,33.33%
+CN specificity (OvR),61.22%,73.47%,22.45%,87.76%

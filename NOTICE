@@ -1,0 +1,68 @@
+NOTICE
+
+Copyright 2026 Jonathan Albertus Widjaja and David Habsara Hareva.
+The code and the trained model weights in this repository are licensed under the PolyForm Noncommercial
+License 1.0.0 (see LICENSE). That license covers only the authors' own work. The third-party material listed
+below is not the authors' work and is not licensed by the file LICENSE.
+
+Permission requests, including commercial licensing: Jonathan Albertus Widjaja, nathanwidjaja10.nw@gmail.com
+
+
+1. OASIS-3 acknowledgment
+
+The trained checkpoints and the numbers derived from their evaluation benefited from OASIS-3 data. This
+repository contains no OASIS-3 images, covariate tables, or identifiers of OASIS-3 participants or sessions:
+identifiers printed in the notebook outputs were replaced by placeholders (OAS3####_MR_d####) and the figures
+that show participant MRI slices were removed. OASIS-3 is not redistributed here; obtain it from
+https://www.oasis-brains.org/ under its data use agreement.
+
+Data were provided in part by OASIS-3: Longitudinal Multimodal Neuroimaging: Principal Investigators:
+T. Benzinger, D. Marcus, J. Morris; NIH P30 AG066444, P50 AG00561, P30 NS09857781, P01 AG026276,
+P01 AG003991, R01 AG043434, UL1 TR000448, R01 EB009352. AV-45 doses were provided by Avid Radiopharmaceuticals,
+a wholly owned subsidiary of Eli Lilly.
+
+P.J. LaMontagne, T.L.S. Benzinger, J.C. Morris, S. Keefe, R. Hornbeck, C. Xiong, E. Grant, J. Hassenstab,
+K. Moulder, A.G. Vlassenko, M.E. Raichle, C. Cruchaga, D. Marcus, "OASIS-3: Longitudinal Neuroimaging, Clinical,
+and Cognitive Dataset for Normal Aging and Alzheimer Disease," medRxiv, 2019,
+doi:10.1101/2019.12.13.19014902.
+
+
+2. ADNI acknowledgment
+
+Data used in the preparation of this article were obtained from the Alzheimer's Disease Neuroimaging Initiative (ADNI) database (adni.loni.usc.edu). The ADNI was launched in 2003 as a public-private partnership led by Principal Investigator Michael W. Weiner, MD, to test whether serial MRI, positron emission tomography, other biological markers, and clinical and neuropsychological assessment can be combined to measure the progression of mild cognitive impairment and early Alzheimer's disease.
+
+Data collection and sharing for the Alzheimer's Disease Neuroimaging Initiative (ADNI) is funded by the National Institute on Aging (National Institutes of Health Grant U19 AG024904). The grantee organization is the Northern California Institute for Research and Education. In the past, ADNI has also received funding from the National Institute of Biomedical Imaging and Bioengineering, the Canadian Institutes of Health Research, and private sector contributions through the Foundation for the National Institutes of Health (FNIH) including generous contributions from the following: AbbVie, Alzheimer's Association; Alzheimer's Drug Discovery Foundation; Araclon Biotech; BioClinica, Inc.; Biogen; Bristol-Myers Squibb Company; CereSpir, Inc.; Cogstate; Eisai Inc.; Elan Pharmaceuticals, Inc.; Eli Lilly and Company; EuroImmun; F. Hoffmann-La Roche Ltd and its affiliated company Genentech, Inc.; Fujirebio; GE Healthcare; IXICO Ltd.; Janssen Alzheimer Immunotherapy Research & Development, LLC.; Johnson & Johnson Pharmaceutical Research & Development LLC.; Lumosity; Lundbeck; Merck & Co., Inc.; Meso Scale Diagnostics, LLC.; NeuroRx Research; Neurotrack Technologies; Novartis Pharmaceuticals Corporation; Pfizer Inc.; Piramal Imaging; Servier; Takeda Pharmaceutical Company; and Transition Therapeutics.
+
+This repository contains no ADNI images, covariate tables, or identifiers of ADNI participants or scans; the
+identifiers printed in the notebook outputs were replaced by placeholders (###_S_####, I#####). ADNI is not
+redistributed here; obtain it from adni.loni.usc.edu under its data use agreement.
+
+
+3. FastSurfer
+
+The ADNI1 scans used for external validation were processed locally with FastSurfer
+(https://github.com/Deep-MI/FastSurfer, Apache-2.0), which is not included in this repository.
+
+L. Henschel, S. Conjeti, S. Estrada, K. Diers, B. Fischl, M. Reuter, "FastSurfer - A fast and accurate deep
+learning based neuroimaging pipeline," NeuroImage 219, 117012, 2020, doi:10.1016/j.neuroimage.2020.117012.
+
+
+4. MobileViT initial weights
+
+The classifier is a MobileViT backbone initialised from the pretrained model apple/mobilevit-small
+(https://huggingface.co/apple/mobilevit-small), which the code downloads at run time, and then fine-tuned by the
+authors. That model is released under the Apple sample code license
+(https://github.com/apple/ml-cvnets/blob/main/LICENSE), copyright (C) 2023 Apple Inc. The checkpoints in this
+repository are modified binary forms of it. Neither the name nor the trademarks of Apple Inc. are used to
+endorse this work.
+
+S. Mehta, M. Rastegari, "MobileViT: Light-weight, General-purpose, and Mobile-friendly Vision Transformer,"
+ICLR 2022, arXiv:2110.02178.
+
+
+5. Other software
+
+Python dependencies (PyTorch, Hugging Face Transformers, nibabel, pytorch-grad-cam, scikit-learn, and others) are
+installed from their own package indexes under their own licenses and are not redistributed here.
+
+This repository is a research prototype, not a medical device. Nothing in it is validated for clinical use.
